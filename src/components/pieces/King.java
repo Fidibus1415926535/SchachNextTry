@@ -3,9 +3,9 @@ import components.pieces.Piece;
 import components.Color;
 
 public class King extends Piece{
-    final static int PAWN_BASE_VALUE = 100;
+    final static int KING_BASE_VALUE = 100;
 
     public King(Color color){
-        super(color, PAWN_BASE_VALUE);
+        super(color, KING_BASE_VALUE);
     }    
 }
