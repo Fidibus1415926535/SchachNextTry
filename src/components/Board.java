@@ -25,6 +25,7 @@ public class Board{
             }
             System.out.println("|");
         }
+        System.out.println("\n");
            /*
     |p p p p p p p p|
     |r n b q k b n r|

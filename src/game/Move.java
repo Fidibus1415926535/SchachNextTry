@@ -1,7 +1,7 @@
 package game;
 
-import java.awt.Point;
 import components.pieces.Piece;
+import java.awt.Point;
 
 public class Move{
     private Piece piece;
