@@ -1,9 +1,82 @@
 package components;
 
-import components.pieces.Piece;
+import components.pieces.*;
 
 public class Board{
     private Piece [][] board = new Piece[8][8]; //first coord is x, second is y
     private Color nextTurn;
     
+    public Board(){
+        initStandartLineup();
+    }
+
+    public void printBoard(){
+
+        for (int y = 7; y >= 0; y--){
+
+            System.out.print("|");
+
+            for (int x = 0; x < 8; x++){
+                Piece piece = this.board[x][y];
+                System.out.print(getPieceSymbol(piece));
+                if (x < 7){
+                    System.out.print(" ");
+                }
+            }
+            System.out.println("|");
+        }
+           /*
+    |p p p p p p p p|
+    |r n b q k b n r|
+    |               |   
+    |               |
+    |               |
+    |               |
+    |R N B Q K B N R| 
+    |P P P P P P P P|   
+
+    */
+
+    }
+
+    private char getPieceSymbol(Piece piece){
+        if (piece == null){
+            return ' ';
+        }
+        char symbol = switch (piece){
+            case Pawn p -> 'P';
+            case Rock r -> 'R';
+            case Knight n -> 'N';
+            case Bishop b -> 'B';
+            case Queen q -> 'Q';
+            case King k -> 'K';
+            default -> '?';
+        };
+        return piece.getColor() == Color.white ? symbol : Character.toLowerCase(symbol);
+    }
+    
+    private void initStandartLineup(){
+        for (int i = 0; i < 8; i++){
+            this.board[i][1] = new Pawn(Color.white);
+            this.board[i][6] = new Pawn(Color.black);
+        }
+
+        this.board[0][0] = new Rock(Color.white);
+        this.board[1][0] = new Knight(Color.white);
+        this.board[2][0] = new Bishop(Color.white);
+        this.board[3][0] = new Queen(Color.white);
+        this.board[4][0] = new King(Color.white);
+        this.board[5][0] = new Bishop(Color.white);
+        this.board[6][0] = new Knight(Color.white);
+        this.board[7][0] = new Rock(Color.white);
+
+        this.board[0][7] = new Rock(Color.black);
+        this.board[1][7] = new Knight(Color.black);
+        this.board[2][7] = new Bishop(Color.black);
+        this.board[3][7] = new Queen(Color.black);
+        this.board[4][7] = new King(Color.black);
+        this.board[5][7] = new Bishop(Color.black);
+        this.board[6][7] = new Knight(Color.black);
+        this.board[7][7] = new Rock(Color.black);
+    }
 }

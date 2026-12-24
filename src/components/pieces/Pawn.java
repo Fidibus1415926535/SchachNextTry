@@ -1,3 +1,5 @@
+package components.pieces;
+
 import components.pieces.Piece;
 import components.Color;
 

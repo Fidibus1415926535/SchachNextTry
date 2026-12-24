@@ -1,5 +1,5 @@
 
-import components.Game;
+import game.Game;
 
 public class Main{
     public static void main (String[] argv){
