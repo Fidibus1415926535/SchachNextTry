@@ -1,6 +1,8 @@
 package components;
 
 import components.pieces.*;
+import game.Move;
+import java.awt.Point;
 
 public class Board{
     private Piece [][] board = new Piece[8][8]; //first coord is x, second is y
@@ -10,6 +12,15 @@ public class Board{
         initStandartLineup();
     }
 
+    public void applyMove(Move m){
+        this.board[m.newCoord.x][m.newCoord.y] = m.piece;
+        this.board[m.oldCoord.x][m.oldCoord.y] = null;
+    }
+
+    public Piece getPieceAt(Point p){
+        return this.board[p.x][p.y];
+    }
+
     public void printBoard(){
 
         for (int y = 7; y >= 0; y--){
@@ -17,7 +28,7 @@ public class Board{
             System.out.print("|");
 
             for (int x = 0; x < 8; x++){
-                Piece piece = this.board[x][y];
+                Piece piece = getPieceAt(new Point(x, y));
                 System.out.print(getPieceSymbol(piece));
                 if (x < 7){
                     System.out.print(" ");
@@ -25,19 +36,7 @@ public class Board{
             }
             System.out.println("|");
         }
-        System.out.println("\n");
-           /*
-    |p p p p p p p p|
-    |r n b q k b n r|
-    |               |   
-    |               |
-    |               |
-    |               |
-    |R N B Q K B N R| 
-    |P P P P P P P P|   
-
-    */
-
+        System.out.println();
     }
 
     private char getPieceSymbol(Piece piece){
