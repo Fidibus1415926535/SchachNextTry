@@ -1,0 +1,13 @@
+
+Plan: 
+1: Alle validen Züge für eine Position (ohne Sonderregeln)
+
+
+Todo: 
+1: Funktion ist eine Position valide (kein Schach)
+    1.1: Für jede Figur die getMoves() Funktion. Es dürfen keine eigenen Figuren geschlagen werden 
+    1.2: Tracken welche Farbe dran ist
+    1.3: Bei game für jede Figur im Brett die getMoves funktion aufrufen, dann überprüfen, ob die Moves in einer validen Stellung resultieren und die, bei denen das nicht der Fall ist löschen
+    1.4: Schach erkennen: Für den Gegner die Moves holen und gucken ob der König getroffen wird
+        1.4.1 in Moves noch die Zielfigur hinzufügen. 
+    1.5: Erster Bot: Er spielt einen zufälligen Zug aus der Liste. 
