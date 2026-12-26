@@ -36,7 +36,7 @@ public class Board{
 
             for (int x = 0; x < 8; x++){
                 Piece piece = getPieceAt(new Point(x, y));
-                s += (getPieceSymbol(piece));
+                s += (piece != null) ? piece.toString() : ' ';
                 if (x < 7){
                     s += ' ';
                 }
@@ -48,21 +48,6 @@ public class Board{
         return s;
     }
 
-    private char getPieceSymbol(Piece piece){
-        if (piece == null){
-            return ' ';
-        }
-        char symbol = switch (piece){
-            case Pawn p -> 'P';
-            case Rock r -> 'R';
-            case Knight n -> 'N';
-            case Bishop b -> 'B';
-            case Queen q -> 'Q';
-            case King k -> 'K';
-            default -> '?';
-        };
-        return piece.getColor() == Color.white ? symbol : Character.toLowerCase(symbol);
-    }
     
     private void initStandartLineup(){
         for (int i = 0; i < 8; i++){
