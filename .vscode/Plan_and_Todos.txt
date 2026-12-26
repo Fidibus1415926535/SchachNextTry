@@ -11,3 +11,7 @@ Todo:
     1.4: Schach erkennen: Für den Gegner die Moves holen und gucken ob der König getroffen wird
         1.4.1 in Moves noch die Zielfigur hinzufügen. 
     1.5: Erster Bot: Er spielt einen zufälligen Zug aus der Liste. 
+
+
+Shortterm Todo:
+- Den input move in game in den input output transformer packen (singleton)

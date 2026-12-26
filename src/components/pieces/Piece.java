@@ -16,4 +16,14 @@ public class Piece{
     public Color getColor(){
         return this.color;
     }
+
+    @Override
+    public String toString(){
+        if (this instanceof Pawn) return this.color == Color.white? "P" : "p";
+        else if (this instanceof Bishop) return this.color == Color.white? "B" : "b";
+        else if (this instanceof Knight) return this.color == Color.white? "N" : "n";
+        else if (this instanceof Rock) return this.color == Color.white? "R" : "r";
+        else if (this instanceof Queen) return this.color == Color.white? "Q" : "q";
+        return this.color == Color.white? "K" : "k"; //default King
+    }
 }

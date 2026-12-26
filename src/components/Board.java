@@ -8,12 +8,17 @@ public class Board{
     private Piece [][] board = new Piece[8][8]; //first coord is x, second is y
     private Color nextTurn;
     
+    public boolean pointOnBoard(Point p){
+        return !(p.x > 7 || p.x < 0 || p.y > 7 || p.y < 0);
+    }
+
     public Board(){
         initStandartLineup();
     }
 
     public void applyMove(Move m){
-        this.board[m.newCoord.x][m.newCoord.y] = m.piece;
+        Piece piece = getPieceAt(m.oldCoord);
+        this.board[m.newCoord.x][m.newCoord.y] = piece;
         this.board[m.oldCoord.x][m.oldCoord.y] = null;
     }
 
@@ -21,22 +26,24 @@ public class Board{
         return this.board[p.x][p.y];
     }
 
-    public void printBoard(){
-
+    @Override
+    public String toString(){
+        String s = "\n";
         for (int y = 7; y >= 0; y--){
 
-            System.out.print("|");
+            s += '|';
 
             for (int x = 0; x < 8; x++){
                 Piece piece = getPieceAt(new Point(x, y));
-                System.out.print(getPieceSymbol(piece));
+                s += (getPieceSymbol(piece));
                 if (x < 7){
-                    System.out.print(" ");
+                    s += ' ';
                 }
             }
-            System.out.println("|");
+            s += "|\n";
         }
-        System.out.println();
+        s += '\n';
+        return s;
     }
 
     private char getPieceSymbol(Piece piece){
