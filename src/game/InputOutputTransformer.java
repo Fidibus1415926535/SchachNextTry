@@ -29,11 +29,10 @@ public class InputOutputTransformer{
         return move;
     }
 
-    private Point extractCoord(String s){
+    public Point extractCoord(String s){
         Point p = new Point();
         p.x = s.charAt(0) - 'a';
         p.y = s.charAt(1) - '0' - 1;
         return p;
     }
-
 }

@@ -8,12 +8,13 @@ public class Board{
     private Piece [][] board = new Piece[8][8]; //first coord is x, second is y
     private Color nextTurn;
     
-    public boolean pointOnBoard(Point p){
-        return !(p.x > 7 || p.x < 0 || p.y > 7 || p.y < 0);
-    }
 
     public Board(){
-        initStandartLineup();
+        initTestLineup();
+    }
+
+    public boolean pointOnBoard(Point p){
+        return !(p.x > 7 || p.x < 0 || p.y > 7 || p.y < 0);
     }
 
     public void applyMove(Move m){
@@ -30,7 +31,7 @@ public class Board{
     public String toString(){
         String s = "\n";
         for (int y = 7; y >= 0; y--){
-
+            s += y + 1;
             s += '|';
 
             for (int x = 0; x < 8; x++){
@@ -42,6 +43,7 @@ public class Board{
             }
             s += "|\n";
         }
+        s += "  a b c d e f g h";
         s += '\n';
         return s;
     }
@@ -85,5 +87,9 @@ public class Board{
         this.board[5][7] = new Bishop(Color.black);
         this.board[6][7] = new Knight(Color.black);
         this.board[7][7] = new Rock(Color.black);
+    }
+
+    private void initTestLineup(){
+        this.board[4][4] = new Rock(Color.white);
     }
 }
