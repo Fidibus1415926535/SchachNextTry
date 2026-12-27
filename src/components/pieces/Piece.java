@@ -1,17 +1,27 @@
 package components.pieces;
+
+import components.Board;
 import components.Color;
+import game.Move;
+import game.Validator;
 import java.awt.Point;
-public class Piece{
+import java.util.ArrayList;
+
+public abstract class Piece{
     private Point coords;
     private Color color;    
     private int value; //maybe the value will be different from the base value
     private int baseValue; 
+    protected Validator validator;
     
     public Piece(Color color, int baseValue){
         this.color = color;
         this.baseValue = baseValue;
         this.value = this.baseValue;
+        this.validator = Validator.getInstance();
     }
+
+    public abstract ArrayList<Move> getMoves(Board board, Point coords);
 
     public Color getColor(){
         return this.color;

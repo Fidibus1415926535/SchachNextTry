@@ -3,18 +3,33 @@ package components;
 import components.pieces.*;
 import game.Move;
 import java.awt.Point;
+import java.util.ArrayList;
 
 public class Board{
     private Piece [][] board = new Piece[8][8]; //first coord is x, second is y
-    private Color nextTurn;
+    private Color currentTurnColor;
     
 
-    public Board(){
+    public Board(Color color){
+        this.currentTurnColor = color;
         initTestLineup();
     }
 
-    public boolean pointOnBoard(Point p){
-        return !(p.x > 7 || p.x < 0 || p.y > 7 || p.y < 0);
+    public ArrayList<Move> getMoves(){
+        ArrayList<Move> moves = new ArrayList<>();
+        for (int i = 0; i < 8; i++){
+            for (int j = 0; j < 8; j++){
+                Point currentPoint = new Point(i, j);
+                Piece currentPiece = getPieceAt(currentPoint);
+                if (currentPiece == null) {
+                    continue;
+                }
+                if (currentPiece.getColor() == currentTurnColor) {
+                    moves.addAll(currentPiece.getMoves(this, currentPoint));
+                }
+            }
+        }
+        return moves;
     }
 
     public void applyMove(Move m){
@@ -29,26 +44,23 @@ public class Board{
 
     @Override
     public String toString(){
-        String s = "\n";
+        String s = "\n   a b c d e f g h\n\n";
         for (int y = 7; y >= 0; y--){
             s += y + 1;
-            s += '|';
-
+            s += ' ';
             for (int x = 0; x < 8; x++){
                 Piece piece = getPieceAt(new Point(x, y));
+                s+= " ";
                 s += (piece != null) ? piece.toString() : ' ';
-                if (x < 7){
-                    s += ' ';
-                }
             }
-            s += "|\n";
+            s += "  ";
+            s += y + 1;
+            s += '\n';
         }
-        s += "  a b c d e f g h";
-        s += '\n';
+        s += "\n   a b c d e f g h\n\n";
         return s;
     }
 
-    
     private void initStandartLineup(){
         for (int i = 0; i < 8; i++){
             this.board[i][1] = new Pawn(Color.white);

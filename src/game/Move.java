@@ -13,6 +13,6 @@ public class Move{
 
     @Override
     public String toString(){
-        return oldCoord.toString() + ' ' + newCoord.toString() + '\n';
+        return "Move: from(" + oldCoord.x + ", " + oldCoord.y + ") to (" + newCoord.x + ", " + newCoord.y + ")\n";
     }
 }

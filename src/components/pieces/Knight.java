@@ -5,13 +5,14 @@ import game.Move;
 import java.awt.Point;
 import java.util.ArrayList;
 
-public class Knight extends Piece implements Movable{
+public class Knight extends Piece{
     final static int KNIGHT_BASE_VALUE = 3;
 
     public Knight(Color color){
         super(color, KNIGHT_BASE_VALUE);
-    }    
-    public ArrayList<Move> getMoves(Board b, Point coords){
+    }   
+    @Override 
+    public ArrayList<Move> getMoves(Board board, Point coords){
         ArrayList<Move> moves = new ArrayList<>();
 
         return moves;

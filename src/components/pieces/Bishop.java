@@ -5,13 +5,14 @@ import game.Move;
 import java.awt.Point;
 import java.util.ArrayList;
 
-public class Bishop extends Piece implements Movable{
+public class Bishop extends Piece{
     final static int BISHOP_BASE_VALUE = 3;
 
     public Bishop(Color color){
         super(color, BISHOP_BASE_VALUE);
     }    
-    public ArrayList<Move> getMoves(Board b, Point coords){
+    @Override
+    public ArrayList<Move> getMoves(Board board, Point coords){
         ArrayList<Move> moves = new ArrayList<>();
 
         return moves;

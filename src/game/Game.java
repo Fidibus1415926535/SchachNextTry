@@ -1,6 +1,7 @@
 package game;
 
 import components.Board;
+import components.Color;
 import java.util.ArrayList;
 import java.util.Scanner;
 
@@ -15,7 +16,7 @@ public class Game{
 
     public Game(){
         this.sc = new Scanner(System.in);
-        this.board = new Board();
+        this.board = new Board(Color.white);
         this.moveHistory = new ArrayList<>();
         this.validator = Validator.getInstance();
         this.iot = InputOutputTransformer.getInstance();
@@ -26,8 +27,14 @@ public class Game{
         while (gameRunning){
 
             System.out.print(this.board);
+
+            ArrayList<Move> moves = board.getMoves();
+            System.out.println("MovesAnzahl: " + moves.size() + '\n');
+            moves.forEach(System.out::println);
+            
             System.out.print("Enter your move >>> ");
             String userInput = sc.next(); //Format: Nb1-c3 or b1-c3
+            
 
             try{
                 Move move = iot.convertToMove(userInput);

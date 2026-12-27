@@ -1,5 +1,8 @@
 package game;
 //singleton class
+
+import java.awt.Point;
+
 public class Validator{
 
     private static Validator instance = null;
@@ -28,4 +31,9 @@ public class Validator{
         }
         return false;
     }
+
+    public boolean pointOnBoard(Point p){
+        return !(p.x > 7 || p.x < 0 || p.y > 7 || p.y < 0);
+    }
+
 }

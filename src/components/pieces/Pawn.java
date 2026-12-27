@@ -5,13 +5,14 @@ import game.Move;
 import java.awt.Point;
 import java.util.ArrayList;
 
-public class Pawn extends Piece implements Movable{
+public class Pawn extends Piece{
     final static int PAWN_BASE_VALUE = 1;
 
     public Pawn(Color color){
         super(color, PAWN_BASE_VALUE);
-    }    
-    public ArrayList<Move> getMoves(Board b, Point coords){
+    }
+    @Override    
+    public ArrayList<Move> getMoves(Board board, Point coords){
         ArrayList<Move> moves = new ArrayList<>();
 
         return moves;

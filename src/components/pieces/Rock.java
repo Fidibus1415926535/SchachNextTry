@@ -5,50 +5,45 @@ import game.Move;
 import java.awt.Point;
 import java.util.ArrayList;
 
-public class Rock extends Piece implements Movable{
+public class Rock extends Piece{
     final static int ROCK_BASE_VALUE = 5;
 
     public Rock(Color color){
         super(color, ROCK_BASE_VALUE);
-    }  
+    }
 
+    @Override
     public ArrayList<Move> getMoves(Board board, Point currentPieceCoords){
 
         ArrayList<Move> moves = new ArrayList<>();
-        boolean[] directions = new boolean[4];
-        Point offsetCoords = new Point(currentPieceCoords);
+        boolean[] directions = {true, true, true, true};
 
         for (int i = 0; i < 4; i++){
-
-            while (directions[i]){
-
+            Point offsetCoords = new Point(currentPieceCoords);
+            while (directions[i]){  
                 switch (i) {
-                    case 0: {
+                    case 0 ->  {
                         offsetCoords.y += 1;
-                        break;
                     }
-                    case 1: {
+                    case 1 ->  {
                         offsetCoords.y -= 1;
-                        break;
                     }
-                    case 2: {
+                    case 2 ->  {
                         offsetCoords.x += 1;
-                        break;
-                    } 
-                    default: offsetCoords.x -= 1;
-                        break;
+                    }
+                    default -> offsetCoords.x -= 1;
                 }
-
-                if (!board.pointOnBoard(offsetCoords)){
+                if (!this.validator.pointOnBoard(offsetCoords)){
                     directions[i] = false;
                     continue;
                 }
+                System.out.println(offsetCoords); 
                 Piece piece = board.getPieceAt(offsetCoords);
                 if (piece == null) {
-                    moves.add(new Move(currentPieceCoords, offsetCoords));
+                    moves.add(new Move(currentPieceCoords, new Point(offsetCoords)));
                 } else {
                     if (piece.getColor() != this.getColor()){
-                        moves.add(new Move(currentPieceCoords, offsetCoords));
+                        moves.add(new Move(currentPieceCoords, new Point(offsetCoords)));
                     }
                     directions[i] = false;
                 }
