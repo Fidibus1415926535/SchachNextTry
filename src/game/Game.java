@@ -16,7 +16,7 @@ public class Game{
 
     public Game(){
         this.sc = new Scanner(System.in);
-        this.board = new Board(Color.white);
+        this.board = new Board(Color.black);
         this.moveHistory = new ArrayList<>();
         this.validator = Validator.getInstance();
         this.iot = InputOutputTransformer.getInstance();

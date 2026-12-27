@@ -14,4 +14,6 @@ Todo:
         1.4.1 in Moves noch die Zielfigur hinzufügen. 
     1.5: Erster Bot: Er spielt einen zufälligen Zug aus der Liste. 
 
-nächstes Todo: 1.1.1, 1.1.2
+Shortterm todo: 
+- Move.toString() mit dem IO Converter implementieren. 
+- Get Moves evtl. lesbarer machen (cases Namen geben)

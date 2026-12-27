@@ -87,6 +87,8 @@ public class Board{
     }
 
     private void initTestLineup(){
-        this.board[4][4] = new Rock(Color.white);
+        this.board[4][6] = new Pawn(Color.black);
+        this.board[5][5] = new Queen(Color.white);
+        this.board[3][5] = new Queen(Color.black);
     }
 }

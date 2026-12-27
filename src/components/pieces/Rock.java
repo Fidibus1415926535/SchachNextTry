@@ -37,7 +37,6 @@ public class Rock extends Piece{
                     directions[i] = false;
                     continue;
                 }
-                System.out.println(offsetCoords); 
                 Piece piece = board.getPieceAt(offsetCoords);
                 if (piece == null) {
                     moves.add(new Move(currentPieceCoords, new Point(offsetCoords)));
