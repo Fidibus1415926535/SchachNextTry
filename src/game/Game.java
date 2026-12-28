@@ -34,6 +34,7 @@ public class Game{
             ArrayList<Move> moves = board.getMoves();
             System.out.println("MovesAnzahl: " + moves.size() + '\n');
             moves.forEach(System.out::println);
+            System.out.println();
             
             System.out.print("Enter your move >>> ");
             String userInput = sc.next(); //Format: Nb1-c3 or b1-c3

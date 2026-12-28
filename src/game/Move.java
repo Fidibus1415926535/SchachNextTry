@@ -25,6 +25,6 @@ public class Move{
     public String toString(){
         String oldString = iot.extractString(oldCoord);
         String newString = iot.extractString(newCoord);
-        return "Move: from " + oldString.charAt(0) + oldString.charAt(1) + " to " + newString.charAt(0) + newString.charAt(1) + '\n';
+        return "Move: from " + oldString.charAt(0) + oldString.charAt(1) + " to " + newString.charAt(0) + newString.charAt(1);
     }
 }
