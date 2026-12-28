@@ -2,6 +2,7 @@ package components;
 
 import components.pieces.*;
 import game.Move;
+import game.Movetype;
 import java.awt.Point;
 import java.util.ArrayList;
 
@@ -12,7 +13,7 @@ public class Board{
 
     public Board(Color color){
         this.currentTurnColor = color;
-        initStandartLineup();
+        initTestLineup();
     }
 
     public ArrayList<Move> getMoves(){
@@ -33,14 +34,77 @@ public class Board{
     }
 
     public void applyMove(Move m){
+        switch (m.movetype) {
+            case Movetype.NORMAL -> handleNormalMove(m);
+            case Movetype.CASTLINGLONG -> handleCastlingLongMove();
+            case Movetype.CASTLINGSHORT -> handleCastlingShortMove();
+            case Movetype.ENPASSANTE -> handleEnPassanteMove(m);
+        }
+        toggleTurnColor();
+    }
+
+
+    private void handleEnPassanteMove(Move m){}
+
+    private void handleNormalMove(Move m){
         Piece piece = getPieceAt(m.oldCoord);
         if (piece instanceof Rock || piece instanceof King){
             piece.notifyAboutMove();
         }
         this.board[m.newCoord.x][m.newCoord.y] = piece;
         this.board[m.oldCoord.x][m.oldCoord.y] = null;
-        
-        toggleTurnColor();
+    }
+
+    private void handleCastlingShortMove(){
+        if (currentTurnColor == Color.WHITE){
+            Point e1 = new Point(4, 0);
+            Point f1 = new Point(5, 0);
+            Point g1 = new Point(6, 0);
+            Point h1 = new Point(7, 0); 
+            Piece rock = getPieceAt(h1);
+            Piece king = getPieceAt(e1);
+            this.board[g1.x][g1.y] = king;
+            this.board[f1.x][f1.y] = rock;
+            this.board[h1.x][h1.y] = null;
+            this.board[e1.x][e1.y] = null;
+        } else {
+            Point e8 = new Point(4, 7);
+            Point f8 = new Point(5, 7);
+            Point g8 = new Point(6, 7);
+            Point h8 = new Point(7, 7); 
+            Piece rock = getPieceAt(h8);
+            Piece king = getPieceAt(e8);
+            this.board[g8.x][g8.y] = king;
+            this.board[f8.x][f8.y] = rock;
+            this.board[h8.x][h8.y] = null;
+            this.board[e8.x][e8.y] = null;
+        }
+    }
+
+    private void handleCastlingLongMove(){
+        if (currentTurnColor == Color.WHITE){
+            Point a1 = new Point(0, 0);
+            Point e1 = new Point(4, 0);
+            Point c1 = new Point(2, 0);
+            Point d1 = new Point(3, 0); 
+            Piece rock = getPieceAt(a1);
+            Piece king = getPieceAt(e1);
+            this.board[c1.x][c1.y] = king;
+            this.board[d1.x][d1.y] = rock;
+            this.board[a1.x][a1.y] = null;
+            this.board[e1.x][e1.y] = null;
+        } else {
+            Point a8 = new Point(0, 7);
+            Point e8 = new Point(4, 7);
+            Point c8 = new Point(2, 7);
+            Point d8 = new Point(3, 7); 
+            Piece rock = getPieceAt(a8);
+            Piece king = getPieceAt(e8);
+            this.board[c8.x][c8.y] = king;
+            this.board[d8.x][d8.y] = rock;
+            this.board[a8.x][a8.y] = null;
+            this.board[e8.x][e8.y] = null;
+        }
     }
 
     public Piece getPieceAt(Point p){
@@ -97,8 +161,8 @@ public class Board{
     }
 
     private void initTestLineup(){
-        this.board[4][6] = new Pawn(Color.BLACK);
-        this.board[5][5] = new Queen(Color.WHITE);
-        this.board[3][5] = new Queen(Color.BLACK);
+        this.board[0][7] = new Rock(Color.BLACK);
+        this.board[4][7] = new King(Color.BLACK);
+        this.board[7][7] = new Rock(Color.BLACK);
     }
 }

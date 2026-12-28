@@ -23,6 +23,8 @@ public class Move{
 
     @Override
     public String toString(){
+        if (this.movetype == Movetype.CASTLINGLONG) return "Move: O-O-O";
+        if (this.movetype == Movetype.CASTLINGSHORT) return "Move: O-O";
         String oldString = iot.extractString(oldCoord);
         String newString = iot.extractString(newCoord);
         return "Move: from " + oldString.charAt(0) + oldString.charAt(1) + " to " + newString.charAt(0) + newString.charAt(1);

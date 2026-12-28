@@ -18,6 +18,7 @@ public class Validator{
 
     public boolean validateInputString(String userInput){
         //String pieceChars = "KQRBNP";
+        if (userInput.equals("O-O-O") || userInput.equals("O-O")) return true;
         String boardLetters = "abcdefgh";
         String boardNumbers = "12345678";
         //Format: b1-c3

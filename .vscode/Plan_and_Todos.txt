@@ -1,11 +1,6 @@
 
-Plan: 
-1: Alle validen Züge für eine Position (ohne Sonderregeln)
-
-
 Todo: 
 1: Funktion ist eine Position valide (kein Schach)
-    1.2: Tracken welche Farbe dran ist
     1.3: Bei game für jede Figur im Brett die getMoves funktion aufrufen, dann überprüfen, ob die Moves in einer validen Stellung resultieren und die, bei denen das nicht der Fall ist löschen
     1.4: Schach erkennen: Für den Gegner die Moves holen und gucken ob der König getroffen wird (ob die Zielkoordinate der Königskoordinate des Gegners entspricht)
     1.5: Erster Bot: Er spielt einen zufälligen Zug aus der Liste. 
@@ -13,7 +8,8 @@ Todo:
 Shortterm todo: 
 - Rochade, En passante, Umwandlung implementieren
 - Bei Umwandlung eif. detecten wenn ein Bauer auf der 8 oder 1 Reihe ist und dann ein eigenes Event dafür aufrufen
+- Bei Rochade: Lehre Felder dürfen auch nicht bedroht sein. Am besten überprüfe ich das mit der Funktion die überprüft ob das Königsfeld im Schach steht, die ich für den Stellungsvalidierer brauche
 
 Kann man machen:
 - Get Moves evtl. lesbarer machen (bei Bauern z.B; cases Namen geben)
-- Zweiter aufruf für board.getPieceAt() mit String anstatt Punkt für rochadezüge z.B. eleganter
+- Zweiter Aufruf für board.getPieceAt() mit String anstatt Punkt für rochadezüge z.B. eleganter. Wichtig für die Castlingmoves funktion
