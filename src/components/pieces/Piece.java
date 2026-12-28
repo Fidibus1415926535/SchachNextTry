@@ -3,7 +3,7 @@ package components.pieces;
 import components.Board;
 import components.Color;
 import game.Move;
-import game.Validator;
+import game.syntax.Validator;
 import java.awt.Point;
 import java.util.ArrayList;
 
@@ -27,13 +27,16 @@ public abstract class Piece{
         return this.color;
     }
 
+    public void notifyAboutMove(){}
+    public boolean hasNotBeenMoved(){return false;}
+
     @Override
     public String toString(){
-        if (this instanceof Pawn) return this.color == Color.white? "P" : "p";
-        else if (this instanceof Bishop) return this.color == Color.white? "B" : "b";
-        else if (this instanceof Knight) return this.color == Color.white? "N" : "n";
-        else if (this instanceof Rock) return this.color == Color.white? "R" : "r";
-        else if (this instanceof Queen) return this.color == Color.white? "Q" : "q";
-        return this.color == Color.white? "K" : "k"; //default King
+        if (this instanceof Pawn) return this.color == Color.WHITE? "P" : "p";
+        else if (this instanceof Bishop) return this.color == Color.WHITE? "B" : "b";
+        else if (this instanceof Knight) return this.color == Color.WHITE? "N" : "n";
+        else if (this instanceof Rock) return this.color == Color.WHITE? "R" : "r";
+        else if (this instanceof Queen) return this.color == Color.WHITE? "Q" : "q";
+        return this.color == Color.WHITE? "K" : "k"; //default King
     }
 }

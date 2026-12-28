@@ -7,9 +7,21 @@ import java.util.ArrayList;
 
 public class Rock extends Piece{
     final static int ROCK_BASE_VALUE = 5;
+    private boolean unmoved;
 
     public Rock(Color color){
         super(color, ROCK_BASE_VALUE);
+        this.unmoved = true;
+    }
+
+    @Override
+    public void notifyAboutMove(){
+        this.unmoved = false;
+    }
+
+    @Override
+    public boolean hasNotBeenMoved(){
+        return this.unmoved;
     }
 
     @Override

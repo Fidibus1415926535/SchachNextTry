@@ -12,7 +12,7 @@ public class Board{
 
     public Board(Color color){
         this.currentTurnColor = color;
-        initTestLineup();
+        initStandartLineup();
     }
 
     public ArrayList<Move> getMoves(){
@@ -34,8 +34,13 @@ public class Board{
 
     public void applyMove(Move m){
         Piece piece = getPieceAt(m.oldCoord);
+        if (piece instanceof Rock || piece instanceof King){
+            piece.notifyAboutMove();
+        }
         this.board[m.newCoord.x][m.newCoord.y] = piece;
         this.board[m.oldCoord.x][m.oldCoord.y] = null;
+        
+        toggleTurnColor();
     }
 
     public Piece getPieceAt(Point p){
@@ -63,32 +68,37 @@ public class Board{
 
     private void initStandartLineup(){
         for (int i = 0; i < 8; i++){
-            this.board[i][1] = new Pawn(Color.white);
-            this.board[i][6] = new Pawn(Color.black);
+            this.board[i][1] = new Pawn(Color.WHITE);
+            this.board[i][6] = new Pawn(Color.BLACK);
         }
 
-        this.board[0][0] = new Rock(Color.white);
-        this.board[1][0] = new Knight(Color.white);
-        this.board[2][0] = new Bishop(Color.white);
-        this.board[3][0] = new Queen(Color.white);
-        this.board[4][0] = new King(Color.white);
-        this.board[5][0] = new Bishop(Color.white);
-        this.board[6][0] = new Knight(Color.white);
-        this.board[7][0] = new Rock(Color.white);
+        this.board[0][0] = new Rock(Color.WHITE);
+        this.board[1][0] = new Knight(Color.WHITE);
+        this.board[2][0] = new Bishop(Color.WHITE);
+        this.board[3][0] = new Queen(Color.WHITE);
+        this.board[4][0] = new King(Color.WHITE);
+        this.board[5][0] = new Bishop(Color.WHITE);
+        this.board[6][0] = new Knight(Color.WHITE);
+        this.board[7][0] = new Rock(Color.WHITE);
 
-        this.board[0][7] = new Rock(Color.black);
-        this.board[1][7] = new Knight(Color.black);
-        this.board[2][7] = new Bishop(Color.black);
-        this.board[3][7] = new Queen(Color.black);
-        this.board[4][7] = new King(Color.black);
-        this.board[5][7] = new Bishop(Color.black);
-        this.board[6][7] = new Knight(Color.black);
-        this.board[7][7] = new Rock(Color.black);
+        this.board[0][7] = new Rock(Color.BLACK);
+        this.board[1][7] = new Knight(Color.BLACK);
+        this.board[2][7] = new Bishop(Color.BLACK);
+        this.board[3][7] = new Queen(Color.BLACK);
+        this.board[4][7] = new King(Color.BLACK);
+        this.board[5][7] = new Bishop(Color.BLACK);
+        this.board[6][7] = new Knight(Color.BLACK);
+        this.board[7][7] = new Rock(Color.BLACK);
+    }
+
+    private void toggleTurnColor(){
+        if (this.currentTurnColor == Color.WHITE) this.currentTurnColor = Color.BLACK;
+        else this.currentTurnColor = Color.WHITE;
     }
 
     private void initTestLineup(){
-        this.board[4][6] = new Pawn(Color.black);
-        this.board[5][5] = new Queen(Color.white);
-        this.board[3][5] = new Queen(Color.black);
+        this.board[4][6] = new Pawn(Color.BLACK);
+        this.board[5][5] = new Queen(Color.WHITE);
+        this.board[3][5] = new Queen(Color.BLACK);
     }
 }

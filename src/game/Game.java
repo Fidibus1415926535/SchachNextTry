@@ -2,6 +2,9 @@ package game;
 
 import components.Board;
 import components.Color;
+import game.syntax.InputOutputTransformer;
+import game.syntax.InvalidMoveSyntaxException;
+import game.syntax.Validator;
 import java.util.ArrayList;
 import java.util.Scanner;
 
@@ -16,7 +19,7 @@ public class Game{
 
     public Game(){
         this.sc = new Scanner(System.in);
-        this.board = new Board(Color.black);
+        this.board = new Board(Color.WHITE);
         this.moveHistory = new ArrayList<>();
         this.validator = Validator.getInstance();
         this.iot = InputOutputTransformer.getInstance();

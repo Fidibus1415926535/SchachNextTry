@@ -1,4 +1,4 @@
-package game;
+package game.syntax;
 //singleton class
 
 import java.awt.Point;
