@@ -50,7 +50,7 @@ public class Bishop extends Piece{
                     if (piece.getColor() != this.getColor()){
                         moves.add(new Move(currentPieceCoords, new Point(offsetCoords)));
                     }
-                    directions[i] = false;
+                    if (piece.getColor() != Color.GHOST) directions[i] = false;
                 }
             }
         }

@@ -13,7 +13,7 @@ public class Board{
 
     public Board(Color color){
         this.currentTurnColor = color;
-        initTestLineup();
+        initStandartLineup();
     }
 
     public ArrayList<Move> getMoves(){
@@ -34,17 +34,33 @@ public class Board{
     }
 
     public void applyMove(Move m){
+        System.out.println(m.movetype);
         switch (m.movetype) {
             case Movetype.NORMAL -> handleNormalMove(m);
             case Movetype.CASTLINGLONG -> handleCastlingLongMove();
             case Movetype.CASTLINGSHORT -> handleCastlingShortMove();
             case Movetype.ENPASSANTE -> handleEnPassanteMove(m);
+            case Movetype.ENPASSANTABLE -> handleEnPassantableMove(m);
         }
         toggleTurnColor();
     }
 
 
-    private void handleEnPassanteMove(Move m){}
+    private void handleEnPassanteMove(Move m){
+        Piece piece = getPieceAt(m.oldCoord);
+        int yOffset = this.currentTurnColor == Color.WHITE? -1 : 1;
+        this.board[m.newCoord.x][m.newCoord.y] = piece;
+        this.board[m.newCoord.x][m.newCoord.y + yOffset] = null;
+        this.board[m.oldCoord.x][m.oldCoord.y] = null;
+    }
+
+    private void handleEnPassantableMove(Move m){
+        Piece piece = getPieceAt(m.oldCoord);
+        int yOffset = this.currentTurnColor == Color.WHITE? -1 : 1;
+        this.board[m.newCoord.x][m.newCoord.y] = piece;
+        this.board[m.newCoord.x][m.newCoord.y + yOffset] = new EnPassanteFlag(Color.GHOST);
+        this.board[m.oldCoord.x][m.oldCoord.y] = null;
+    }
 
     private void handleNormalMove(Move m){
         Piece piece = getPieceAt(m.oldCoord);
@@ -107,6 +123,19 @@ public class Board{
         }
     }
 
+    public void reduceFlagLife(){
+        for (int i = 0; i < 8; i++){
+            Piece potentialFlag = board[i][2];
+            Piece potentialFlag2 = board[i][5]; //other side
+            if (potentialFlag instanceof EnPassanteFlag ef){
+                if (ef.decreaseLifeSpan()) board[i][2] = null;
+            }
+            if (potentialFlag2 instanceof EnPassanteFlag ef2){
+                if (ef2.decreaseLifeSpan()) board[i][5] = null;
+            }
+        }
+    }
+
     public Piece getPieceAt(Point p){
         return this.board[p.x][p.y];
     }
@@ -161,8 +190,7 @@ public class Board{
     }
 
     private void initTestLineup(){
-        this.board[0][7] = new Rock(Color.BLACK);
-        this.board[4][7] = new King(Color.BLACK);
-        this.board[7][7] = new Rock(Color.BLACK);
+        this.board[0][6] = new Pawn(Color.BLACK);
+        this.board[1][3] = new Pawn(Color.WHITE);
     }
 }

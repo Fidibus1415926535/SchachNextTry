@@ -1,7 +1,9 @@
 package game.syntax;
 //singleton class
 
+import game.Move;
 import java.awt.Point;
+import java.util.ArrayList;
 
 public class Validator{
 
@@ -31,6 +33,16 @@ public class Validator{
             return true;
         }
         return false;
+    }
+
+    public Move getMatchingMove(ArrayList<Move> moves, Move userMove) throws NoValidMoveFoundException{
+        for (Move move : moves) {
+            if (move.oldCoord.equals(userMove.oldCoord)
+            && move.newCoord.equals(userMove.newCoord)){
+                return move;
+            }
+        }
+        throw new NoValidMoveFoundException();
     }
 
     public boolean pointOnBoard(Point p){

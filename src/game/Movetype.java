@@ -3,5 +3,6 @@ public enum Movetype{
     NORMAL, 
     CASTLINGSHORT,
     CASTLINGLONG,
-    ENPASSANTE;
+    ENPASSANTE,
+    ENPASSANTABLE;
 }

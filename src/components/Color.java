@@ -1,5 +1,6 @@
 package components;
 public enum Color{
     WHITE,
-    BLACK;
+    BLACK,
+    GHOST;
 }
