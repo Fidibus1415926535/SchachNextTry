@@ -5,15 +5,18 @@ import game.Move;
 import game.Movetype;
 import java.awt.Point;
 import java.util.ArrayList;
+import java.util.Scanner;
 
 public class Board{
     private Piece [][] board = new Piece[8][8]; //first coord is x, second is y
     private Color currentTurnColor;
+    private Scanner sc;
     
 
     public Board(Color color){
         this.currentTurnColor = color;
-        initStandartLineup();
+        this.sc = new Scanner(System.in);
+        initTestLineup();
     }
 
     public ArrayList<Move> getMoves(){
@@ -34,7 +37,6 @@ public class Board{
     }
 
     public void applyMove(Move m){
-        System.out.println(m.movetype);
         switch (m.movetype) {
             case Movetype.NORMAL -> handleNormalMove(m);
             case Movetype.CASTLINGLONG -> handleCastlingLongMove();
@@ -42,6 +44,7 @@ public class Board{
             case Movetype.ENPASSANTE -> handleEnPassanteMove(m);
             case Movetype.ENPASSANTABLE -> handleEnPassantableMove(m);
         }
+        checkForPassedPawns();
         toggleTurnColor();
     }
 
@@ -120,6 +123,36 @@ public class Board{
             this.board[d8.x][d8.y] = rock;
             this.board[a8.x][a8.y] = null;
             this.board[e8.x][e8.y] = null;
+        }
+    }
+
+    private void checkForPassedPawns(){
+        for (int i = 0; i < 8; i++){
+            if (board[i][0] instanceof Pawn){
+                Point p = new Point(i, 0);
+                convertPassedPawn(p);
+            }
+            if (board[i][7] instanceof Pawn){
+                Point p = new Point(i, 7);
+                convertPassedPawn(p);
+            }
+        }
+    }
+
+    private void convertPassedPawn(Point p){
+        System.out.print("UMWANDLUNG: Wähle eine Figur (Q/R/B/N) >>> ");
+        char pieceChar = sc.next().toUpperCase().charAt(0);
+        String pieceChars = "QRBN";
+        while (pieceChars.indexOf(pieceChar) == -1){
+            System.out.println();
+            System.out.print("Please enter the piece you want to convert your pawn to >>>");
+            pieceChar = sc.next().toUpperCase().charAt(0);
+        }
+        switch (pieceChar) {
+            case 'Q' -> board[p.x][p.y] = new Queen(currentTurnColor);
+            case 'R' -> board[p.x][p.y] = new Rock(currentTurnColor);
+            case 'B' -> board[p.x][p.y] = new Bishop(currentTurnColor);
+            case 'N' -> board[p.x][p.y] = new Knight(currentTurnColor);
         }
     }
 

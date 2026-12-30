@@ -36,7 +36,7 @@ public abstract class Piece{
         else if (this instanceof Knight) return this.color == Color.WHITE? "N" : "n";
         else if (this instanceof Rock) return this.color == Color.WHITE? "R" : "r";
         else if (this instanceof Queen) return this.color == Color.WHITE? "Q" : "q";
-        else if (this instanceof EnPassanteFlag) return "E";
+        else if (this instanceof EnPassanteFlag) return " ";
         return this.color == Color.WHITE? "K" : "k"; //default King
     }
 }
