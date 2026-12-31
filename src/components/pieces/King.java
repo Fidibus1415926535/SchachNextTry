@@ -97,13 +97,16 @@ public class King extends Piece{
             Point f1 = new Point(5, 0);
             Point g1 = new Point(6, 0);
             Point h1 = new Point(7, 0);
-            if (board.getPieceAt(b1) == null
+            if (board.getPieceAt(b1) == null //many castle conditions
             && board.getPieceAt(c1) == null
             && board.getPieceAt(d1) == null
             && board.getPieceAt(e1) instanceof King 
             && this.hasNotBeenMoved()
             && board.getPieceAt(a1) instanceof Rock
             && board.getPieceAt(a1).getColor() == Color.WHITE
+            && !board.isFieldThreatened(c1)
+            && !board.isFieldThreatened(d1)
+            && !board.isFieldThreatened(e1)
             && board.getPieceAt(a1).hasNotBeenMoved()){
                 castlingMoves.add(new Move(new Point(), new Point(), Movetype.CASTLINGLONG));
             }
@@ -113,6 +116,9 @@ public class King extends Piece{
             && this.hasNotBeenMoved()
             && board.getPieceAt(h1) instanceof Rock
             && board.getPieceAt(h1).getColor() == Color.WHITE
+            && !board.isFieldThreatened(e1)
+            && !board.isFieldThreatened(f1)
+            && !board.isFieldThreatened(g1)
             && board.getPieceAt(h1).hasNotBeenMoved()){
                 castlingMoves.add(new Move(new Point(), new Point(), Movetype.CASTLINGSHORT));
             }

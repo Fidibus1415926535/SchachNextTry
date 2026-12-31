@@ -22,6 +22,10 @@ public abstract class Piece{
 
     public abstract ArrayList<Move> getMoves(Board board, Point coords);
 
+    public ArrayList<Move> getThreateningMoves(Board board, Point coords){
+        return getMoves(board, coords);
+    }
+
     public Color getColor(){
         return this.color;
     }

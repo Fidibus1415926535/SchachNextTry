@@ -1,5 +1,6 @@
 package game;
 
+import components.pieces.Piece;
 import game.syntax.InputOutputTransformer;
 import java.awt.Point;
 
@@ -8,6 +9,7 @@ public class Move{
     public Point newCoord;
     public InputOutputTransformer iot;
     public Movetype movetype;
+    public Piece conversionPiece;
 
     public Move(Point oldCoord, Point newCoord){
         this.oldCoord = oldCoord;
@@ -19,6 +21,15 @@ public class Move{
     public Move(Point oldCoord, Point newCoord, Movetype movetype){
         this(oldCoord, newCoord);
         this.movetype = movetype;
+    }
+
+    public Move(Point oldCoord, Point newCoord, Movetype movetype, Piece piece){
+        this(oldCoord, newCoord, movetype);
+        this.conversionPiece = piece;
+    }
+
+    public Piece getConversionPiece(){
+        return this.conversionPiece;
     }
 
     @Override

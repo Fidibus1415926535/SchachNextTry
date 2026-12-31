@@ -12,11 +12,10 @@ public class Board{
     private Color currentTurnColor;
     private Scanner sc;
     
-
     public Board(Color color){
         this.currentTurnColor = color;
         this.sc = new Scanner(System.in);
-        initTestLineup();
+        initStandartLineup();
     }
 
     public ArrayList<Move> getMoves(){
@@ -33,7 +32,69 @@ public class Board{
                 }
             }
         }
+        Piece[][] oldBoard = copyBoard(this.board);
+        for (int i = moves.size() - 1; i >= 0; i--){
+            Move current = moves.get(i);
+            applyTestMove(current);
+            if (isCurrentTurnKingThreatened()) moves.remove(i);
+            this.board = copyBoard(oldBoard);
+        }
         return moves;
+    }
+
+    private Piece[][] copyBoard(Piece[][] oldBoard) {
+        Piece[][] copy = new Piece[8][8];
+        for (int x = 0; x < 8; x++) {
+            copy[x] = oldBoard[x].clone();
+        }
+    return copy;
+}
+
+    private ArrayList<Move> getThreateningMoves(Color color){
+        ArrayList<Move> moves = new ArrayList<>();
+        for (int i = 0; i < 8; i++){
+            for (int j = 0; j < 8; j++){
+                Point currentPoint = new Point(i, j);
+                Piece currentPiece = getPieceAt(currentPoint);
+                if (currentPiece == null) {
+                    continue;
+                }
+                if (currentPiece.getColor() == color) {
+                    moves.addAll(currentPiece.getThreateningMoves(this, currentPoint));
+                }
+            }
+        }
+        return moves;
+    }
+
+    public boolean isCurrentTurnKingThreatened(){
+        Point p = getKingCoord(currentTurnColor);
+        return isFieldThreatened(p);
+    }
+
+    private Point getKingCoord(Color color){
+        for (int x = 0; x < 8; x++){
+            for (int y = 0; y < 8; y++){
+                Piece piece = getPieceAt(new Point(x, y));
+                if (piece instanceof King && piece.getColor() == color){
+                    return new Point(x, y);
+                }
+            }
+        }
+        return null;
+    }
+
+    public boolean isFieldThreatened(Point p){
+        Color oppColor = getOppColor();
+        ArrayList<Move> opponentMoves = getThreateningMoves(oppColor); 
+        for (Move m : opponentMoves){
+            if (m.newCoord.equals(p)) return true;
+        }
+        return false;
+    }
+
+    private Color getOppColor(){
+        return currentTurnColor == Color.WHITE ? Color.BLACK : Color.WHITE;
     }
 
     public void applyMove(Move m){
@@ -43,11 +104,27 @@ public class Board{
             case Movetype.CASTLINGSHORT -> handleCastlingShortMove();
             case Movetype.ENPASSANTE -> handleEnPassanteMove(m);
             case Movetype.ENPASSANTABLE -> handleEnPassantableMove(m);
+            case Movetype.CONVERSION -> handleConversionMove(m);
         }
         checkForPassedPawns();
         toggleTurnColor();
     }
 
+    private void applyTestMove(Move m){
+        switch (m.movetype) {
+            case Movetype.NORMAL -> handleNormalMove(m);
+            case Movetype.CASTLINGLONG -> handleCastlingLongMove();
+            case Movetype.CASTLINGSHORT -> handleCastlingShortMove();
+            case Movetype.ENPASSANTE -> handleEnPassanteMove(m);
+            case Movetype.ENPASSANTABLE -> handleEnPassantableMove(m);
+            case Movetype.CONVERSION -> handleConversionMove(m);
+        }
+    }
+
+    private void handleConversionMove(Move m){
+        this.board[m.newCoord.x][m.newCoord.y] = m.conversionPiece;
+        this.board[m.oldCoord.x][m.oldCoord.y] = null;
+    }
 
     private void handleEnPassanteMove(Move m){
         Piece piece = getPieceAt(m.oldCoord);
@@ -183,6 +260,7 @@ public class Board{
                 Piece piece = getPieceAt(new Point(x, y));
                 s+= " ";
                 s += (piece != null) ? piece.toString() : ' ';
+                //s += isFieldThreatened(new Point(x, y)) ? 'T' : ' ';
             }
             s += "  ";
             s += y + 1;
@@ -223,7 +301,6 @@ public class Board{
     }
 
     private void initTestLineup(){
-        this.board[0][6] = new Pawn(Color.BLACK);
-        this.board[1][3] = new Pawn(Color.WHITE);
+        this.board[4][4] = new Pawn(Color.BLACK);
     }
 }
